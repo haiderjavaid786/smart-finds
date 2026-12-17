@@ -43,6 +43,31 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
           NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_ci_placeholder
 
+      - name: Smoke test deployed Cloudflare product and AI endpoints
+        run: |
+          node <<'NODE'
+          const base = "https://smart-finds.smartfinds-official.workers.dev";
+          const productsResponse = await fetch(base + "/api/products");
+          if (!productsResponse.ok) throw new Error("Products API returned " + productsResponse.status);
+          const products = await productsResponse.json();
+          if (!Array.isArray(products) || products.length < 1) throw new Error("Products API returned no products");
+          console.log("Cloudflare D1 products API:", products.length, "published products");
+
+          const chatResponse = await fetch(base + "/api/chat", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              language: "en",
+              messages: [{ role: "user", content: "Reply with a short greeting for Smart Finds." }]
+            })
+          });
+          const chat = await chatResponse.json();
+          if (!chatResponse.ok || typeof chat.reply !== "string" || !chat.reply.length) {
+            throw new Error("Cloudflare AI chat failed: " + JSON.stringify(chat));
+          }
+          console.log("Cloudflare Workers AI chat: passed");
+          NODE
+
   dependency-audit:
     name: Production dependency security audit
     runs-on: ubuntu-latest
