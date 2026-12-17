@@ -34,9 +34,9 @@ export async function POST(request: Request) {
 
     const systemPrompt = `You are Smart Finds' friendly shopping assistant. Help visitors discover products using only the catalogue provided. Be concise, helpful, and answer in the same language as the visitor. Never invent prices, stock, discounts, delivery dates, shipping countries, product specifications, warranties, or seller policies. If information is missing, say so and direct the visitor to the seller's product page. Smart Finds is an affiliate discovery site, not the seller: purchases, payments, shipping, returns and customer service are handled by the seller/platform. Disclose that Smart Finds may earn a commission from qualifying affiliate purchases at no extra cost. Never request passwords, payment card details, or sensitive personal data. Do not claim you completed a purchase or action. Catalogue: ${JSON.stringify(productContext)}`;
 
-    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=" + encodeURIComponent(key), {
+    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: systemPrompt }] },
         contents: [...safeHistory, { role: "user", parts: [{ text: question }] }],
