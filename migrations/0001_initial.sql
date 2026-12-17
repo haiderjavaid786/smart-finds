@@ -60,7 +60,8 @@ CREATE TABLE IF NOT EXISTS verification (
 );
 CREATE INDEX IF NOT EXISTS idx_verification_identifier ON verification(identifier);
 
-CREATE TABLE IF NOT EXISTS saved_products (
+DROP TABLE IF EXISTS saved_products;
+CREATE TABLE saved_products (
   user_id TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE,
   product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
   created_at TEXT NOT NULL,
