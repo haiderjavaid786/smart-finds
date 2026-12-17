@@ -24,7 +24,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Refresh lockfile for branch dependencies and install
         run: npm install --package-lock-only && npm ci
@@ -55,7 +54,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Refresh lockfile for branch dependencies and install
         run: npm install --package-lock-only && npm ci
