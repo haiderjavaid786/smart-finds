@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://smartfinds-official.netlify.app/</loc>
-  </url>
-  <url>
-    <loc>https://smartfinds-official.netlify.app/privacy</loc>
-  </url>
-  <url>
-    <loc>https://smartfinds-official.netlify.app/terms</loc>
-  </url>
+  <url><loc>https://smartfinds-official.netlify.app/</loc></url>
+  <url><loc>https://smartfinds-official.netlify.app/privacy</loc></url>
+  <url><loc>https://smartfinds-official.netlify.app/terms</loc></url>
+  <url><loc>https://smartfinds-official.netlify.app/affiliate-disclosure</loc></url>
+  <url><loc>https://smartfinds-official.netlify.app/cookies</loc></url>
+  <url><loc>https://smartfinds-official.netlify.app/payments</loc></url>
+  <url><loc>https://smartfinds-official.netlify.app/shipping-returns</loc></url>
+  <url><loc>https://smartfinds-official.netlify.app/contact</loc></url>
 </urlset>
