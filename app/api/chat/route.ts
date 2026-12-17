@@ -26,6 +26,17 @@ export async function POST(request: Request) {
       "SELECT name, category, description FROM products WHERE published = 1 ORDER BY featured DESC, created_at DESC LIMIT 12"
     ).all<{ name: string; category: string; description: string }>();
 
+    const ip = request.headers.get("cf-connecting-ip") || "unknown";
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip));
+    const ipHash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+    const now = Math.floor(Date.now() / 1000);
+    const limit = await runtime.DB.prepare("SELECT window_started_at, request_count FROM ai_chat_limits WHERE ip_hash = ?").bind(ipHash).first<{window_started_at:number;request_count:number}>();
+    if (limit && now - limit.window_started_at < 60 && limit.request_count >= 12) {
+      return NextResponse.json({ error: "Please wait a moment before sending another message." }, { status: 429 });
+    }
+    await runtime.DB.prepare("INSERT INTO ai_chat_limits (ip_hash, window_started_at, request_count) VALUES (?, ?, 1) ON CONFLICT(ip_hash) DO UPDATE SET window_started_at = CASE WHEN ? - window_started_at >= 60 THEN ? ELSE window_started_at END, request_count = CASE WHEN ? - window_started_at >= 60 THEN 1 ELSE request_count + 1 END")
+      .bind(ipHash, now, now, now, now).run();
+
     const language = typeof body.language === "string" ? body.language.slice(0, 12) : "auto";
     const system = [
       "You are Smart Finds' friendly shopping discovery assistant.",
