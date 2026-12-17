@@ -12,6 +12,12 @@ CREATE TABLE IF NOT EXISTS products (
 );
 CREATE INDEX IF NOT EXISTS idx_products_published_created ON products(published, created_at DESC);
 
+-- The first D1 draft used plural users/sessions tables. They are empty and are replaced
+-- with Better Auth's standard singular table names.
+DROP TABLE IF EXISTS saved_products;
+DROP TABLE IF EXISTS sessions;
+DROP TABLE IF EXISTS users;
+
 -- Better Auth D1 schema. Supabase password hashes are imported as credential passwords;
 -- lib/auth.ts verifies legacy bcrypt hashes and uses bcrypt for new registrations.
 CREATE TABLE IF NOT EXISTS user (
@@ -60,7 +66,6 @@ CREATE TABLE IF NOT EXISTS verification (
 );
 CREATE INDEX IF NOT EXISTS idx_verification_identifier ON verification(identifier);
 
-DROP TABLE IF EXISTS saved_products;
 CREATE TABLE saved_products (
   user_id TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE,
   product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
