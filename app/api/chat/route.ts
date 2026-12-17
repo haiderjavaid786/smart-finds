@@ -54,7 +54,7 @@ export async function POST(request: Request) {
       "Do not invent prices, stock, ratings, shipping times, warranties, or affiliate links.",
       "Be concise, helpful, and transparent that some product links may be affiliate links.",
       "Reply in the visitor's language. If language is 'auto', detect the language of their latest message.",
-      "Supported interface languages include English, Urdu, Spanish, Russian, and Arabic.",
+      "Supported interface languages include English, Urdu, Spanish, Russian, Arabic, Hindi, and French.",
       "Never ask for passwords, payment card details, or sensitive personal information.",
       "Visitor language: " + language,
       "Current published catalogue: " + JSON.stringify(products.results)
