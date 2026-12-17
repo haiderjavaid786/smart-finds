@@ -20,7 +20,16 @@ export async function POST(request: Request) {
     const { env } = getCloudflareContext();
     const runtime = env as unknown as {
       AI: { run: (model: string, input: Record<string, unknown>) => Promise<AIResponse> };
-      DB: { prepare: (sql: string) => { all: <T>() => Promise<{ results: T[] }> } };
+      DB: {
+        prepare: (sql: string) => {
+          bind: (...values: (string | number)[]) => {
+            all: <T>() => Promise<{ results: T[] }>;
+            first: <T>() => Promise<T | null>;
+            run: () => Promise<unknown>;
+          };
+          all: <T>() => Promise<{ results: T[] }>;
+        };
+      };
     };
     const products = await runtime.DB.prepare(
       "SELECT name, category, description FROM products WHERE published = 1 ORDER BY featured DESC, created_at DESC LIMIT 12"
