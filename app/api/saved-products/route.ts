@@ -3,6 +3,16 @@ import { createAuth } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
+type D1Like = {
+  prepare: (sql: string) => {
+    bind: (...values: (string | number)[]) => {
+      all: <T>() => Promise<{ results: T[] }>;
+      first: <T>() => Promise<T | null>;
+      run: () => Promise<unknown>;
+    };
+  };
+};
+
 type SavedRow = {
   product_id: string;
   name: string;
@@ -13,7 +23,7 @@ type SavedRow = {
 
 async function getRuntime(request: Request) {
   const { env } = getCloudflareContext();
-  const runtime = env as unknown as { DB: D1Database; BETTER_AUTH_SECRET: string };
+  const runtime = env as unknown as { DB: D1Like; BETTER_AUTH_SECRET: string };
   if (!runtime.BETTER_AUTH_SECRET) throw new Error("Authentication is not configured.");
   const auth = createAuth(runtime, new URL(request.url).origin);
   const session = await auth.api.getSession({ headers: request.headers });
