@@ -1,9 +1,55 @@
 import type { Metadata } from "next";
 import "./globals.css";
+
+const siteUrl = "https://smartfinds-official.netlify.app";
+
 export const metadata: Metadata = {
- title:"Smart Finds — Useful discoveries for everyday life",
- description:"Discover practical products, clever gadgets and everyday ideas worth knowing about."
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Smart Finds | Useful Products & Everyday Gadgets",
+    template: "%s | Smart Finds",
+  },
+  description:
+    "Discover useful products, clever gadgets and practical everyday finds. Explore thoughtfully collected ideas and save your favourites with Smart Finds.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    siteName: "Smart Finds",
+    title: "Smart Finds | Useful Products & Everyday Gadgets",
+    description:
+      "Discover useful products, clever gadgets and practical everyday finds.",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary",
+    title: "Smart Finds | Useful Products & Everyday Gadgets",
+    description:
+      "Discover useful products, clever gadgets and practical everyday finds.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
-export default function RootLayout({children}:{children:React.ReactNode}) {
- return <html lang="en"><body>{children}</body></html>;
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
 }
