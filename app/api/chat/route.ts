@@ -60,7 +60,7 @@ export async function POST(request: Request) {
       "Current published catalogue: " + JSON.stringify(products.results)
     ].join("\n");
 
-    const result = await runtime.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+    const result = await runtime.AI.run("@cf/meta/llama-3.1-8b-instruct-fast", {
       messages: [
         { role: "system", content: system },
         ...messages.map((m) => ({ role: m.role, content: m.content }))
