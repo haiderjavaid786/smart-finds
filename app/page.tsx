@@ -29,13 +29,10 @@ export default function Home(){
    setProductsLoading(true);
    setProductsError("");
    try{
-    const sb=supabaseBrowser();
-    const {data,error}=await sb.from("products")
-     .select("id,name,slug,category,description,image_url,affiliate_url,featured")
-     .eq("published",true)
-     .order("created_at",{ascending:false});
-    if(error) throw error;
-    if(active) setProducts((data??[]) as Product[]);
+    const response=await fetch("/api/products",{cache:"no-store"});
+    if(!response.ok) throw new Error(`Product API returned ${response.status}`);
+    const data=await response.json() as Product[];
+    if(active) setProducts(data);
    }catch(err){
     console.error("Smart Finds product catalogue failed to load:",err);
     if(active){
