@@ -36,3 +36,14 @@ The database has a `products` table. Public visitors only see records with `publ
 - Row Level Security limits profile and saved-product records to the signed-in owner.
 - The browser uses only the public publishable/anon key. Do not expose the service-role key.
 - Admin product management is done through the trusted Supabase dashboard in this starter; there is no public admin panel.
+
+
+## Cloudflare deployment
+
+The Cloudflare migration uses:
+- Cloudflare Workers with the OpenNext adapter for the Next.js application.
+- Cloudflare D1 for the product catalogue, Better Auth users/sessions, and saved products.
+- Cloudflare Workers AI for the multilingual Smart Finds shopping assistant.
+- English, Urdu, Spanish, Russian, Arabic, Hindi, and French interface/chat support.
+
+The migration branch is tested with an isolated preview Worker and preview D1 database. Keep the original Supabase project available as a rollback source until the Cloudflare production cutover is fully verified. The isolated preview Worker is named `smart-finds-preview`. Cloudflare build validation is running against the D1 preview dataset.

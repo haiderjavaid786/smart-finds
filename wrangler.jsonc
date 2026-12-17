@@ -1,14 +1,26 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "smart-finds",
+  "name": "smart-finds-preview",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-17",
   "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "smart-finds-preview-db",
+      "database_id": "2d1ea707-c77e-467d-a408-f4ca64812705"
+    }
+  ],
+  "ai": {
+    "binding": "AI",
+    "remote": true
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
   "observability": {
-    "enabled": true
+    "enabled": true,
+    "traces": { "enabled": true }
   }
 }
