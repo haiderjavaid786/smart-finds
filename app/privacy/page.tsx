@@ -3,10 +3,8 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description:
-    "Learn how Smart Finds handles account information, saved products and privacy choices.",
+  description: "How Smart Finds collects, uses and protects information when you browse, create an account or save products.",
   alternates: { canonical: "/privacy" },
-  robots: { index: true, follow: true },
 };
 
 export default function Privacy() {
@@ -14,11 +12,36 @@ export default function Privacy() {
     <main className="legal">
       <Link href="/">← Smart Finds</Link>
       <h1>Privacy Policy</h1>
-      <p>Smart Finds collects the email address needed to create and manage your account. Saved finds are associated with your account so you can access them later.</p>
-      <p>Authentication is provided by Supabase. We do not store your account password in our application database. Do not submit sensitive personal information through this website.</p>
-      <p>Before public launch, the site owner must add a valid contact email, identify any analytics or advertising tools in use, and review this policy for the actual services and applicable laws.</p>
-      <h2>Your choices</h2>
-      <p>You may stop using the service and request account deletion by contacting the site owner. A verified contact address and deletion workflow must be configured before launch.</p>
+      <p><strong>Last updated: December 17, 2026</strong></p>
+      <p>This policy explains how Smart Finds (“Smart Finds”, “we”, “us”) handles information when you visit smartfinds-official.netlify.app, create an account or use our product-discovery features.</p>
+      <h2>1. Who we are and what we do</h2>
+      <p>Smart Finds is a product-discovery and affiliate-content website. We introduce visitors to products and may link to independent retailers. Unless a page expressly says otherwise, Smart Finds is not the seller, manufacturer, delivery company or payment processor for those products.</p>
+      <h2>2. Information we collect</h2>
+      <ul>
+        <li><strong>Account information:</strong> email address and authentication-related information when you register or sign in.</li>
+        <li><strong>Saved items:</strong> products you choose to save to your account.</li>
+        <li><strong>Messages:</strong> information you choose to send when contacting us.</li>
+        <li><strong>Technical information:</strong> basic device, browser, security and request information that may be processed by our hosting, authentication or security providers.</li>
+      </ul>
+      <p>Do not send us passwords, bank account details, card numbers, government ID numbers or other sensitive information through messages or product forms.</p>
+      <h2>3. How we use information</h2>
+      <p>We use information to operate account sign-in, show saved products, maintain website security, respond to enquiries, troubleshoot errors and improve the service. We do not need your bank details to let you browse or save products.</p>
+      <h2>4. Service providers and external links</h2>
+      <p>Our website uses Supabase for authentication and database services and Netlify for hosting and delivery. These providers process information as needed to provide their services under their own terms and privacy notices. When you follow a retailer or affiliate link, that retailer may collect information under its own privacy policy. We do not control third-party websites.</p>
+      <h2>5. Cookies and similar technologies</h2>
+      <p>Essential browser storage or cookies may be used to support sign-in, security and core website functions. If analytics, advertising pixels or other non-essential tracking tools are added in the future, this policy and the cookie information will be updated and any consent controls required by applicable law will be provided.</p>
+      <p>See our <Link href="/cookies">Cookie Policy</Link> for more information.</p>
+      <h2>6. Sharing and selling information</h2>
+      <p>We do not sell personal information. We may disclose limited information to service providers that operate the website, when required by law, to protect rights and security, or as part of a genuine business transfer. We do not give retailers your Smart Finds account password.</p>
+      <h2>7. Retention and security</h2>
+      <p>We keep information for as long as reasonably needed to provide the service, maintain security, resolve disputes and meet legal obligations. We use service-provider security controls, but no internet transmission or storage system can be guaranteed completely secure.</p>
+      <h2>8. Your choices and requests</h2>
+      <p>You can stop using the website at any time. You may request access, correction or deletion of account information, subject to applicable law and reasonable identity verification. Account deletion may require manual processing; it is not currently an automated self-service feature. Contact us through the channel on our <Link href="/contact">Contact page</Link>.</p>
+      <h2>9. Children and international visitors</h2>
+      <p>Smart Finds is not intended for children under 13, and we do not knowingly seek to collect their personal information. Our service may be accessed from different countries; information may be processed in countries where our service providers operate.</p>
+      <h2>10. Changes and contact</h2>
+      <p>We may update this policy when our services or legal requirements change. The updated date will appear at the top of this page. For privacy questions, use our <Link href="/contact">Contact page</Link>.</p>
+      <p><Link href="/terms">Terms of Use</Link> · <Link href="/affiliate-disclosure">Affiliate Disclosure</Link> · <Link href="/cookies">Cookie Policy</Link></p>
     </main>
   );
 }
