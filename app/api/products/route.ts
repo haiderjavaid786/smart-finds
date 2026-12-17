@@ -1,7 +1,6 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse } from "next/server";
 
-export const runtime = "edge";
 export const dynamic = "force-dynamic";
 
 type ProductRow = {
@@ -18,7 +17,8 @@ type ProductRow = {
 export async function GET() {
   try {
     const { env } = getCloudflareContext();
-    const result = await env.DB.prepare(
+    const db = (env as unknown as { DB: { prepare: (sql: string) => { all: <T>() => Promise<{ results: T[] }> } } }).DB;
+    const result = await db.prepare(
       `SELECT id, name, slug, category, description, image_url, affiliate_url, featured
        FROM products
        WHERE published = 1
