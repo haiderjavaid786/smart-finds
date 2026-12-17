@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Smart Finds | Useful Products & Everyday Gadgets", template: "%s | Smart Finds" },
   description: "Discover useful products, clever gadgets and practical everyday finds. Explore thoughtfully collected ideas and save your favourites with Smart Finds.",
+  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
   alternates: { canonical: "/" },
   openGraph: { type: "website", url: siteUrl, siteName: "Smart Finds", title: "Smart Finds | Useful Products & Everyday Gadgets", description: "Discover useful products, clever gadgets and practical everyday finds.", locale: "en_US" },
   twitter: { card: "summary", title: "Smart Finds | Useful Products & Everyday Gadgets", description: "Discover useful products, clever gadgets and practical everyday finds." },
