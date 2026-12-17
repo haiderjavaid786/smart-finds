@@ -11,6 +11,10 @@ export const metadata: Metadata = {
   },
   description:
     "Discover useful products, clever gadgets and practical everyday finds. Explore thoughtfully collected ideas and save your favourites with Smart Finds.",
+  icons: {
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+  },
   alternates: {
     canonical: "/",
   },
