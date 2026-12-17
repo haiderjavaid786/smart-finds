@@ -22,7 +22,6 @@ export function createAuth(env: AuthEnv, baseURL: string) {
       ipAddress: {
         ipAddressHeaders: ["cf-connecting-ip"]
       },
-      cookiePrefix: "smart-finds"
     },
     session: {
       expiresIn: 60 * 60 * 24 * 14,
