@@ -46,4 +46,4 @@ The Cloudflare migration uses:
 - Cloudflare Workers AI for the multilingual Smart Finds shopping assistant.
 - English, Urdu, Spanish, Russian, Arabic, Hindi, and French interface/chat support.
 
-The migration branch is tested with an isolated preview Worker and preview D1 database. Keep the original Supabase project available as a rollback source until the Cloudflare production cutover is fully verified. The isolated preview Worker is named `smart-finds-preview`.
+The migration branch is tested with an isolated preview Worker and preview D1 database. Keep the original Supabase project available as a rollback source until the Cloudflare production cutover is fully verified. The isolated preview Worker is named `smart-finds-preview`. Cloudflare build validation is running against the D1 preview dataset.
