@@ -18,7 +18,14 @@ export default function ChatWidget() {
   const [busy, setBusy] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const bottom = useRef<HTMLDivElement>(null);
-  const language = typeof document !== "undefined" ? (document.documentElement.lang || "en").split("-")[0] : "en";
+  const [language, setLanguage] = useState("en");
+  useEffect(() => {
+    const update = () => setLanguage((document.documentElement.lang || "en").split("-")[0]);
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    return () => observer.disconnect();
+  }, []);
   const t = labels[language] ?? labels.en;
 
   useEffect(() => { bottom.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, busy, open]);
