@@ -9,7 +9,9 @@ const labels: Record<string, { title: string; intro: string; placeholder: string
   ur: { title: "اسمارٹ فائنڈز اسسٹنٹ", intro: "سلام! مصنوعات یا کسی مفید چیز کی تلاش کے بارے میں پوچھیں۔", placeholder: "اپنا سوال لکھیں…", send: "بھیجیں", open: "چیٹ کریں", close: "چیٹ بند کریں", busy: "سوچ رہا ہوں…" },
   es: { title: "Asistente Smart Finds", intro: "¡Hola! Pregúntame sobre nuestros productos o encuentra algo útil.", placeholder: "Pregunta aquí…", send: "Enviar", open: "Chatear", close: "Cerrar chat", busy: "Pensando…" },
   ru: { title: "Помощник Smart Finds", intro: "Здравствуйте! Спросите о товарах или поиске полезных вещей.", placeholder: "Напишите вопрос…", send: "Отправить", open: "Чат", close: "Закрыть чат", busy: "Думаю…" },
-  ar: { title: "مساعد سمارت فايندز", intro: "مرحباً! اسألني عن منتجاتنا أو ابحث عن شيء مفيد.", placeholder: "اكتب سؤالك…", send: "إرسال", open: "تحدث معنا", close: "إغلاق المحادثة", busy: "جارٍ التفكير…" }
+  ar: { title: "مساعد سمارت فايندز", intro: "مرحباً! اسألني عن منتجاتنا أو ابحث عن شيء مفيد.", placeholder: "اكتب سؤالك…", send: "إرسال", open: "تحدث معنا", close: "إغلاق المحادثة", busy: "جارٍ التفكير…" },
+  hi: { title: "स्मार्ट फाइंड्स सहायक", intro: "नमस्ते! हमारे उत्पादों या उपयोगी चीज़ों के बारे में पूछें।", placeholder: "अपना सवाल लिखें…", send: "भेजें", open: "चैट करें", close: "चैट बंद करें", busy: "सोच रहा हूँ…" },
+  fr: { title: "Assistant Smart Finds", intro: "Bonjour ! Posez-moi vos questions sur nos produits ou vos recherches.", placeholder: "Écrivez votre question…", send: "Envoyer", open: "Discuter", close: "Fermer le chat", busy: "Réflexion…" }
 };
 
 export default function ChatWidget() {
