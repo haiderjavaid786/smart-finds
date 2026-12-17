@@ -1,55 +1,23 @@
 import type { Metadata } from "next";
+import ChatWidget from "@/components/chat-widget";
 import "./globals.css";
 
-const siteUrl = "https://smartfinds-official.netlify.app";
+const siteUrl = "https://smart-finds-preview.smartfinds-official.workers.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: "Smart Finds | Useful Products & Everyday Gadgets",
-    template: "%s | Smart Finds",
-  },
-  description:
-    "Discover useful products, clever gadgets and practical everyday finds. Explore thoughtfully collected ideas and save your favourites with Smart Finds.",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    url: siteUrl,
-    siteName: "Smart Finds",
-    title: "Smart Finds | Useful Products & Everyday Gadgets",
-    description:
-      "Discover useful products, clever gadgets and practical everyday finds.",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary",
-    title: "Smart Finds | Useful Products & Everyday Gadgets",
-    description:
-      "Discover useful products, clever gadgets and practical everyday finds.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
+  title: { default: "Smart Finds | Useful Products & Everyday Gadgets", template: "%s | Smart Finds" },
+  description: "Discover useful products, clever gadgets and practical everyday finds. Explore thoughtfully collected ideas and save your favourites with Smart Finds.",
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", url: siteUrl, siteName: "Smart Finds", title: "Smart Finds | Useful Products & Everyday Gadgets", description: "Discover useful products, clever gadgets and practical everyday finds.", locale: "en_US" },
+  twitter: { card: "summary", title: "Smart Finds | Useful Products & Everyday Gadgets", description: "Discover useful products, clever gadgets and practical everyday finds." },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>{children}<ChatWidget /></body>
     </html>
   );
 }
