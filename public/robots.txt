@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /account
 
-Sitemap: https://smartfinds-official.netlify.app/sitemap.xml
+Sitemap: https://smart-finds.smartfinds-official.workers.dev/sitemap.xml
