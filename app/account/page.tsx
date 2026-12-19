@@ -77,7 +77,7 @@ export default function Account() {
 
   async function uploadAvatar(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]; if (!file) return;
-    if (!file.type.startsWith("image/")) { setNotice("Please choose an image file."); return; }
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) { setNotice("Please choose a JPG, PNG or WebP image."); return; }
     if (file.size > 3 * 1024 * 1024) { setNotice("Choose an image smaller than 3 MB."); return; }
     setAvatarBusy(true); setNotice("");
     try {
