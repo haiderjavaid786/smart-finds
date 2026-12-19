@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.21.1",
-    "wrangler": "^4.135.0",
+    "wrangler": "^4.68.0",
     "@types/node": "^22.13.10",
     "@types/react": "^19.0.10",
     "typescript": "^5.8.2"
