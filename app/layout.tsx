@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const siteUrl = "https://smartfinds-official.netlify.app";
+const siteUrl = "https://smart-finds.smartfinds-official.workers.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
