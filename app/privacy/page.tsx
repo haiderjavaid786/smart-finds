@@ -13,7 +13,7 @@ export default function Privacy() {
       <Link href="/">← Smart Finds</Link>
       <h1>Privacy Policy</h1>
       <p><strong>Last updated: December 17, 2026</strong></p>
-      <p>This policy explains how Smart Finds (“Smart Finds”, “we”, “us”) handles information when you visit smartfinds-official.netlify.app, create an account or use our product-discovery features.</p>
+      <p>This policy explains how Smart Finds (“Smart Finds”, “we”, “us”) handles information when you visit smart-finds.smartfinds-official.workers.dev, create an account or use our product-discovery features.</p>
       <h2>1. Who we are and what we do</h2>
       <p>Smart Finds is a product-discovery and affiliate-content website. We introduce visitors to products and may link to independent retailers. Unless a page expressly says otherwise, Smart Finds is not the seller, manufacturer, delivery company or payment processor for those products.</p>
       <h2>2. Information we collect</h2>
@@ -27,7 +27,7 @@ export default function Privacy() {
       <h2>3. How we use information</h2>
       <p>We use information to operate account sign-in, show saved products, maintain website security, respond to enquiries, troubleshoot errors and improve the service. We do not need your bank details to let you browse or save products.</p>
       <h2>4. Service providers and external links</h2>
-      <p>Our website uses Supabase for authentication and database services and Netlify for hosting and delivery. These providers process information as needed to provide their services under their own terms and privacy notices. When you follow a retailer or affiliate link, that retailer may collect information under its own privacy policy. We do not control third-party websites.</p>
+      <p>Our website uses Supabase for authentication and database services and Cloudflare Workers for hosting and delivery. These providers process information as needed to provide their services under their own terms and privacy notices. When you follow a retailer or affiliate link, that retailer may collect information under its own privacy policy. We do not control third-party websites.</p>
       <h2>5. Cookies and similar technologies</h2>
       <p>Essential browser storage or cookies may be used to support sign-in, security and core website functions. If analytics, advertising pixels or other non-essential tracking tools are added in the future, this policy and the cookie information will be updated and any consent controls required by applicable law will be provided.</p>
       <p>See our <Link href="/cookies">Cookie Policy</Link> for more information.</p>
