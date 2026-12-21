@@ -14,6 +14,8 @@ create table if not exists public.products (
  description text not null,
  image_url text,
  affiliate_url text,
+ price numeric(10,2) check (price is null or price >= 0),
+ currency text not null default 'USD',
  featured boolean not null default false,
  published boolean not null default false,
  created_at timestamptz not null default now()

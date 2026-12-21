@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase";
 
-type SavedProduct = { product_id: string; created_at: string; products: { name: string; category: string; description: string; image_url: string | null; affiliate_url: string | null } | null };
-type RecentProduct = { product_id: string; name: string; category: string; image_url: string | null; affiliate_url: string | null; viewed_at: number };
+type SavedProduct = { product_id: string; created_at: string; products: { name: string; category: string; description: string; image_url: string | null; affiliate_url: string | null; price: number | string | null; currency: string } | null };
+type RecentProduct = { product_id: string; name: string; category: string; image_url: string | null; affiliate_url: string | null; price?: number | string | null; currency?: string; viewed_at: number };
 type Tab = "overview" | "saved" | "profile" | "security";
 const navigation: { id: Tab; label: string; icon: string }[] = [
   { id: "overview", label: "Overview", icon: "▦" }, { id: "saved", label: "Saved finds", icon: "♡" },
@@ -42,7 +42,7 @@ export default function Account() {
       setAvatarUrl(typeof user.user_metadata?.avatar_url === "string" ? user.user_metadata.avatar_url : "");
       setDisplayName(typeof user.user_metadata?.full_name === "string" ? user.user_metadata.full_name : "");
       const { data, error: savedError } = await sb.from("saved_products")
-        .select("product_id,created_at,products(name,category,description,image_url,affiliate_url)")
+        .select("product_id,created_at,products(name,category,description,image_url,affiliate_url,price,currency)")
         .eq("user_id", user.id).order("created_at", { ascending: false });
       if (savedError) throw savedError;
       setItems((data ?? []) as unknown as SavedProduct[]);
@@ -148,7 +148,7 @@ export default function Account() {
               </div>
               <div className="dashboardSectionHeading"><div><span className="dashboardEyebrow">YOUR COLLECTION</span><h2>Recently saved</h2></div><button type="button" onClick={() => setTab("saved")}>View all finds ↗</button></div>
               {items.length ? <div className="dashboardProductGrid">{items.slice(0, 3).map((item) => <SavedCard key={item.product_id} item={item} onRemove={removeSaved}/>)}</div> : <EmptySaved onExplore={() => router.push("/#discover")}/>}
-              {recentItems.length > 0 && <><div className="dashboardSectionHeading dashboardRecentHeading"><div><span className="dashboardEyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Recently viewed</h2></div></div><div className="dashboardProductGrid">{recentItems.slice(0, 3).map((item) => <article className="dashboardProductCard" key={item.product_id}><div className="dashboardProductImage">{item.image_url ? <img src={item.image_url} alt={item.name}/> : <span>✦</span>}<small>{item.category}</small></div><div className="dashboardProductBody"><h3>{item.name}</h3><p>Recently viewed find</p><div>{item.affiliate_url ? <a href={item.affiliate_url} target="_blank" rel="noopener noreferrer sponsored">View find ↗</a> : <span/>}</div></div></article>)}</div></>}
+              {recentItems.length > 0 && <><div className="dashboardSectionHeading dashboardRecentHeading"><div><span className="dashboardEyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Recently viewed</h2></div></div><div className="dashboardProductGrid">{recentItems.slice(0, 3).map((item) => <article className="dashboardProductCard" key={item.product_id}><div className="dashboardProductImage">{item.image_url ? <img src={item.image_url} alt={item.name}/> : <span>✦</span>}<small>{item.category}</small></div><div className="dashboardProductBody"><h3>{item.name}</h3>{item.price!==null&&item.price!==undefined&&<strong className="dashboardProductPrice">{new Intl.NumberFormat("en-US",{style:"currency",currency:item.currency||"USD"}).format(Number(item.price))}</strong>}<p>Recently viewed find</p><div>{item.affiliate_url ? <a href={item.affiliate_url} target="_blank" rel="noopener noreferrer sponsored">View find ↗</a> : <span/>}</div></div></article>)}</div></>}
               <div className="dashboardQuickLinks"><button type="button" onClick={() => setTab("profile")}><span>◉</span><div><strong>Profile details</strong><small>Manage your account information</small></div><b>→</b></button><button type="button" onClick={() => setTab("security")}><span>⌑</span><div><strong>Security settings</strong><small>Keep your account protected</small></div><b>→</b></button></div>
             </>}
             {tab === "saved" && <><div className="dashboardPageHeading"><span className="dashboardEyebrow">YOUR COLLECTION</span><h1>Saved finds</h1><p>All the useful discoveries you've bookmarked in one place.</p></div>
@@ -171,7 +171,7 @@ export default function Account() {
 }
 function SavedCard({ item, onRemove }: { item: SavedProduct; onRemove: (id: string) => void }) {
   const product = item.products;
-  return <article className="dashboardProductCard"><div className="dashboardProductImage">{product?.image_url ? <img src={product.image_url} alt={product.name}/> : <span>✦</span>}<small>{product?.category ?? "SMART FINDS"}</small></div><div className="dashboardProductBody"><h3>{product?.name ?? "Product unavailable"}</h3><p>{product?.description ?? "This product may no longer be available."}</p><div><button type="button" onClick={() => onRemove(item.product_id)}>Remove</button>{product?.affiliate_url && <a href={product.affiliate_url} target="_blank" rel="noopener noreferrer sponsored">View find ↗</a>}</div></div></article>;
+  return <article className="dashboardProductCard"><div className="dashboardProductImage">{product?.image_url ? <img src={product.image_url} alt={product.name}/> : <span>✦</span>}<small>{product?.category ?? "SMART FINDS"}</small></div><div className="dashboardProductBody"><h3>{product?.name ?? "Product unavailable"}</h3>{product?.price!==null&&product?.price!==undefined&&<strong className="dashboardProductPrice">{new Intl.NumberFormat("en-US",{style:"currency",currency:product.currency||"USD"}).format(Number(product.price))}</strong>}<p>{product?.description ?? "This product may no longer be available."}</p><div><button type="button" onClick={() => onRemove(item.product_id)}>Remove</button>{product?.affiliate_url && <a href={product.affiliate_url} target="_blank" rel="noopener noreferrer sponsored">View find ↗</a>}</div></div></article>;
 }
 function EmptySaved({ onExplore }: { onExplore: () => void }) {
   return <div className="dashboardEmpty"><span>♡</span><h3>Your collection starts here</h3><p>Save products you love and they'll be waiting for you here.</p><button type="button" onClick={onExplore}>Explore Smart Finds ↗</button></div>;
