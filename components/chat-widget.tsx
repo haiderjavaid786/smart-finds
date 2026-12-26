@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 
-type Product = { name: string; category: string; description: string };
+type Product = { name: string; category: string; description: string; price: number | null; currency: string };
 type ChatMessage = { role: "user" | "assistant"; text: string };
 
 const API_URL = "https://smart-finds-ai.smartfinds-official.workers.dev";
