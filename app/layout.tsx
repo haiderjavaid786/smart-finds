@@ -6,11 +6,11 @@ const siteUrl = "https://smart-finds.smartfinds-official.workers.dev";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Smart Finds | Useful Products & Everyday Gadgets",
+    default: "Smart Finds | Practical Tech, Gadgets & Everyday Finds",
     template: "%s | Smart Finds",
   },
   description:
-    "Discover useful products, clever gadgets and practical everyday finds. Explore thoughtfully collected ideas and save your favourites with Smart Finds.",
+    "Discover practical tech, useful gadgets and carefully selected everyday products. Explore clear product details and find ideas worth keeping with Smart Finds.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
@@ -22,16 +22,16 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "Smart Finds",
-    title: "Smart Finds | Useful Products & Everyday Gadgets",
+    title: "Smart Finds | Practical Tech, Gadgets & Everyday Finds",
     description:
-      "Discover useful products, clever gadgets and practical everyday finds.",
+      "Discover practical tech, useful gadgets and carefully selected everyday products.",
     locale: "en_US",
   },
   twitter: {
     card: "summary",
-    title: "Smart Finds | Useful Products & Everyday Gadgets",
+    title: "Smart Finds | Practical Tech, Gadgets & Everyday Finds",
     description:
-      "Discover useful products, clever gadgets and practical everyday finds.",
+      "Discover practical tech, useful gadgets and carefully selected everyday products.",
   },
   robots: {
     index: true,
