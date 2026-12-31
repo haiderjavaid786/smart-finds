@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 
 const siteUrl = "https://smart-finds.smartfinds-official.workers.dev";
@@ -53,7 +54,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <Script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token":"fc716d2cdde549bcb86ad6d90bccc928"}'
+        />
+      </body>
     </html>
   );
 }
