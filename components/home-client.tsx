@@ -26,6 +26,15 @@ export default function Home({initialProducts,initialError}:{initialProducts:Pro
  const [busy,setBusy]=useState(false);
 
  useEffect(()=>{
+  if(typeof window!=="undefined" && new URLSearchParams(window.location.search).get("auth")==="required"){
+   setMode("login");
+   setMessage("Please log in to access your account and saved finds.");
+   window.history.replaceState(null,"","/#account");
+   window.requestAnimationFrame(()=>document.getElementById("account")?.scrollIntoView({behavior:"smooth"}));
+  }
+ },[]);
+
+ useEffect(()=>{
   let active=true;
   let subscription:{unsubscribe:()=>void}|undefined;
   try{
